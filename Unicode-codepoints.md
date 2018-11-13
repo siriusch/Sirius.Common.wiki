@@ -1,0 +1,5 @@
+For historical reasons, the native "character" in .NET is a 16-bit UTF-16 value. This works well as long as the data being handled is in the [Unicode Base Multilingual Plane (BMP)](https://en.wikipedia.org/wiki/Plane_(Unicode)#Basic_Multilingual_Plane), but it makes things quite complicated when dealing with other Unicode planes (such as when dealing with emoticons).
+
+Native support [may be added sometime in the future](https://github.com/dotnet/corefx/issues/24093), but currently there is not much support present except for some static methods such as [Char.ConvertToUtf32](https://docs.microsoft.com/en-us/dotnet/api/system.char.converttoutf32) and [Char.ConvertFromUtf32](https://docs.microsoft.com/en-us/dotnet/api/system.char.convertfromutf32).
+
+The `Codepoint` struct wraps a UTF-32 integer value and offers many related operations, such as converting the case (including non-BMP Codepoints), generating different normalization forms or conversion from and to other formats (UTF-16 strings or UTF-8 bytes).
