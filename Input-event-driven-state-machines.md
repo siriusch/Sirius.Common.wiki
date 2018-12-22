@@ -15,10 +15,12 @@ The initial `state` is always 0 but will change as the state machine transitions
 var root = new StateSwitchBuilder<char, char, int>();
 root.On('\n').Do(i => i+1).Yield(root);
 root.Default.Yield(root);
+
 // Compile the state machine
 var emitter = new StateMachineEmitter<char, char>(root, EquatableConditionEmitter<char>.Default);
 var stateExpr = emitter.Emit();
 var stateFn = stateExpr.Compile();
+
 // Run the state machine for some input
 var state = 0;
 object context = 0;
